@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Proteins Fold — an interactive explainer</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background: #eef4fb;
+      color: #1f2a3a;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 96px; }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 .4em; }
+    h2 { font-size: 1.4rem; margin: 2.2em 0 .4em; }
+    p  { font-size: 1.08rem; margin: 0 0 1.1em; }
+    .lede { font-size: 1.2rem; color: #3a4a63; }
+    .hint { font-size: .95rem; color: #6b7a90; font-style: italic; }
+
+    /* Each interactive panel. Width auto-fits this element (see sketch.js). */
+    .panel {
+      position: relative;              /* the panel's buttons anchor to this */
+      margin: 26px auto 30px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 22px rgba(40, 70, 110, 0.16);
+      width: 100%;
+      max-width: 560px;                /* frame hugs the canvas; centered by margin auto */
+    }
+    .panel canvas { display: block; margin: 0 auto; max-width: 100%; }
+    .caption { text-align: center; font-size: .92rem; color: #6b7a90; margin: -14px 0 26px; }
+  </style>
+
+  <!-- Static libraries + our panel code, all from a CDN. No build step. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="sketch.js"></script>
+</head>
+
+<body>
+  <div class="wrap">
+    <article>
+      <h1>What Makes A Protein Fold</h1>
+      <p class="lede">
+        <!-- ✍️ write your intro here -->
+        This is a gamified concept that attempts to capture and illucidate the mechanisms behind protien folding.
+        The different levels have been designed in steps that would best allow the discovery of the emergent properties of this system.
+        The goal is to give students their own "Aha" moments as they discover the logic in a way that allows them to apply it in 
+        other situations. The various levels also reflect the primary, secondary, and tertiary strucural heriarachy that is formed during protein folding.
+      </p>
+
+      <section>
+        <h2>Level 1 · The Chain</h2>
+        <p>
+          <!-- ✍️ write your text here -->
+          This level introduces the world of protien folding that happens inside the water. The core unit of proteins, the amino acids.
+          may have varying side chains, but have a common core which are joined by peptide bonds. This level is a grounding both in getting 
+          the students familiar with game setup, as well as the idea of a core chain.
+
+          *Here is a chance to also get into 1. the molecular sturcure of the core of amino aicds, 2. what is the cost of a peptide
+          bond, 3. the relationship between temperature and protein structure stability*
+        </p>
+        <div id="level-1" class="panel"></div>
+        <p class="caption">Drag beads together to snap a chain. Add more with the task bar.</p>
+      </section>
+
+      <section>
+        <h2>2 . Hydrogen Bonds</h2>
+        <p>
+          <!-- ✍️ write your text here -->
+          This level introduces a force that is inherent in this core chain, the hydrogen bond. This is a force that 
+          can be tuned via a slider on the side panel. If the chains are arranged in a particular way, you can see the 
+          formation of secondary structures like beta-sheets. The control over the strength of the bond also gives students
+          a chance to play and discover this for themselves.
+          *This could also be aplace to give student puzzles where they are given a shape and they have to figure out how to
+          create that shape*
+        </p>
+        <div id="level-2" class="panel"></div>
+        <p class="caption">Slide “H-bond” up.</p>
+      </section>
+
+      <section>
+        <h2>3 · Side Chains</h2>
+        <p>
+          <!-- ✍️ write your text here -->
+          This level now introduces more forces due to the presence of the side chains in each amino acids. Ideally these forces are introduced one by one so that the student can play around with 
+          them, starting with the hydrophobic chains. This is usually where teritiary structures form in proteins, by the 
+          limitation of a graspable 2D representation is that we are sacrificing a dimension. Another aim of this level 
+          that isn't fully captured here is to get students familiar with the significance of amino acid sequence, and
+          how different sequneces can produce different shapes. A way to do that is constrain the number of particles
+          a player has access to and give them a set of different shapes to recreate.
+
+  
+        </p>
+        <div id="level-3" class="panel"></div>
+        <p class="caption">Drag chain tokens onto beads. Erase to change your mind.</p>
+      </section>
+
+      <section>
+        <h2>4 · Why Does A Shape Matter</h2>
+        <p>
+          <!-- ✍️ write your text here -->
+          This is the final boss of this lesson, where students take all that they have learned about protiens to 
+          create their own proteins to solve problems. the example here is a cluster of very turbulent particles
+          that need to be trapped in a place, how do you create a protien so that it does the job. This is one of
+          many possible puzzles that allow students to express what they have learnt about proteins as tools 
+          for solving puzzles that are like abstractions of what proteins do in real life.
+        </p>
+        <div id="level-4-protector" class="panel"></div>
+        <p class="caption">Cage the pink cluster so turbulence can’t break it apart.</p>
+      </section>
+
+      <p class="hint">
+        This is a first draft of a concept. What needs more work is connecting experience to knowledge, at every level
+        there can be space to talk about how the concepts they are dealing with actually work in real life. It would
+        also be interesting to connect the discoveries of the students with historical context of when and how these
+        mechanisms were discovered. As an overall story, of who the player is, it helps giving them a characer they could 
+        become, which gives them a narrative motivation as to why they are to engage with this in the first place?
+        Perhaps they are an alien race trying to understand human physiology? Or maybe they are building their own worlds, 
+        their own pocket universes? Although we don't know how wise it is to give a bunch students a god complex.  
+      </p>
+    </article>
+  </div>
+
+  <!-- Mount each panel into its <div>. Width auto-fits the reading column. -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      createProteinPanel(document.getElementById('level-1'), { level: 1 });
+      createProteinPanel(document.getElementById('level-2'), { level: 2 });
+      createProteinPanel(document.getElementById('level-3'), { level: 3 });
+      createProteinPanel(document.getElementById('level-4-protector'), { level: 4, puzzle: 'protector' });
+    });
+  </script>
+</body>
+</html>
